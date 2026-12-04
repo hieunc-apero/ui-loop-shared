@@ -10,6 +10,12 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## 2026-12-04 — web-gotchas: cqw on the container's own padding/gap
+
+**Changed:** `references/surfaces/web-gotchas.md` +2 lines to the existing cqw-on-container gotcha: padding and gap too, not only height.
+**Why:** a landing's step panel got viewport-sized padding at desktop and its tickets overflowed; caught by the builder's capture, cost one re-capture.
+**Rules updated:** web-gotchas.md (sharpened). Lane: medium. Cost: ~40 min run.
+
 ## 2026-11-20 — figma-gotchas: vectorPaths commands, silent missing icons
 
 **Changed:** `references/surfaces/figma-gotchas.md` +2 lines: vectorPaths only accepts M/L/C/Q/Z (H/V throws and rolls back the call); an icon map lookup must throw on an unknown key (a CTA rendered with an empty icon slot).

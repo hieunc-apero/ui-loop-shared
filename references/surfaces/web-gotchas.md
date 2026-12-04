@@ -255,6 +255,8 @@ as a dead screen (2026-10-22).
 - **`cqw` on the container itself resolves against the viewport, not its own width.** A scene
   with `container-type:inline-size; height:90cqw` came out 1300px tall at 1440 and the whole
   offer rendered off-screen. Size the container with `aspect-ratio`; use cqw only inside.
+  Same for its own `padding`/`gap`: `padding:0 7cqw` on the container became 100px at 1440 and
+  squeezed a card list to 122px. Put the spacing on the children (margins in cqw).
 
 - **After splitting or merging SVG layers, count the parts of every figure in a zoomed capture**
   (fingers, legs, eyes). A rebuild dropped a hand's thumb layer and nobody noticed until the
