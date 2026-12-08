@@ -110,3 +110,10 @@ Moved out of `figma.md` (size cap) and grown by topic. Each line is a trap that 
 - Recolouring a subset: target the exact nodes (by name/label) or hit-test the background under each node — never climb N parents and recolour everything inside (Tala 23/11 turned tabs/buttons orange).
 
 - **Copy sweeps miss nested instance text.** A find-and-replace over `findAll`/`findAllWithCriteria` left a button label inside a nested instance unchanged; the user found it. After any text sweep, verify with a manual recursive walk over `children` with `figma.skipInvisibleInstanceChildren = false`, and grep the result for every old string (USELOG 2026-12-03, Lensie referral "Try again").
+- **Recolouring paints bound to variables.** `Object.assign({}, paint, {color})` keeps `boundVariables`, so the node still renders the variable's colour; about 1,400 paints in a dark→light recolour stayed white (chevrons, labels, status bar). Delete `boundVariables` from the paint you write. Map from the **dark twin's stored colour** (walk the light and dark trees in parallel). Never map from the light node's current colour: a second pass re-maps colours that are already mapped (black text became grey). Setting `fills` on TEXT works without loading the font. To load a font that has `variationSettings`, pass `{family, style}` only, or the load throws.
+- **Syncing a stale light twin from its dark source:** keep each light COMPONENT node, so its instances survive, and swap its contents:
+  1. Remove its children.
+  2. Copy the frame props and `clone()` the dark children in.
+  3. Swap nested instances from dark components to their light twins (`swapComponent`, with a dark→light id map).
+  4. Recolour.
+  Loose frames and notes in the section: replace them with fresh clones of the dark ones, and recolour only the screen frames, not the section labels.
