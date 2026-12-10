@@ -1305,3 +1305,6 @@ Critic: round 1 FAIL with 4 blockers, round 2 PASS.
 **Changed:** `references/surfaces/figma-gotchas.md` +1 — bind paints with the variable's real value as the base colour.
 **Why:** a critic round flagged a "black border" the user had asked to remove; the node was bound to the pink variable in the right mode but rendered black until rebound with a pink base.
 **Rules updated:** figma-gotchas.md.
+
+## 2026-12-10 — figma.md: store screenshots
+Real UI over half the set; tablet sets rebuilt at tablet points from app nodes; zoom UI 1.15–1.25 with chrome cropped via a viewport frame; export frame sized to content; each screen proves its headline.

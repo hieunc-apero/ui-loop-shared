@@ -74,6 +74,19 @@
   overlay (pop photo, arrow, prompt card) against its own new crop — move the photo, shrink the
   overlay — and check face clear + gap to the buttons. `rescale()` works on text whose font the
   MCP can't load (no font load needed); typing into it doesn't (USELOG 2026-12-10).
+- Store screenshots must show the app in use (App Store 2.3.3) — over half the set as real UI, and on
+  iPad an iPad layout, never phone UI scaled into a tablet bezel. Rebuild each screen at tablet points
+  (1032×1376) from the app file's own nodes (auto-layout widths to full, grids to more columns, rails
+  bleeding past the edge), then clone ×1.5 to export (`get_screenshot` caps at 1×) and
+  `upload_assets` onto a rect in the device screen. Keep the whole device in canvas so CTA/tab bar
+  show; one device size across the set. Check the copy matches the picture (style chip vs photo,
+  chat reply vs image) and hide phone-only bits inside instances (grabber) (USELOG 2026-12-10).
+  Then zoom: a whole screen inside the bezel reads too small — crop status bar/header/tab bar and show
+  the UI at ~1.15–1.25× so the content runs edge to edge. Build that viewport (≈ 897×1197 pt) as its
+  own frame — horizontal cropping cuts full-width rows — size the export frame to the scaled content
+  (a 1 px gap shows as an edge line), and check nothing (CTA, faces in rails) sits on the screen edge.
+  Each screen must prove its headline (a picker under "AI Photo Generator" was "UI không liên
+  quan" → result screen) (USELOG 2026-12-10).
 
 ## Restyling one component across many frames
 
