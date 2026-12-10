@@ -82,7 +82,10 @@
   show; one device size across the set. Check the copy matches the picture (style chip vs photo,
   chat reply vs image) and hide phone-only bits inside instances (grabber) (USELOG 2026-12-10).
   Then zoom: a whole screen inside the bezel reads too small — crop status bar/header/tab bar and show
-  the UI at ~1.15–1.25× so the content runs edge to edge. Build that viewport (≈ 897×1197 pt) as its
+  the UI at ~1.5–1.7× (viewport ≈ 600–700 pt wide on a 1032 pt iPad; 1.15–1.25× was still "too small")
+  so the content runs edge to edge. Zoom exposes hard-edged background blurs and gradient rects — hide
+  them. Reuse the phone set's photos; ship the screen as an editable frame the user can paste into the
+  template, not only a flat PNG (they asked to edit it themselves). Build that viewport as its
   own frame — horizontal cropping cuts full-width rows — size the export frame to the scaled content
   (a 1 px gap shows as an edge line), and check nothing (CTA, faces in rails) sits on the screen edge.
   Each screen must prove its headline (a picker under "AI Photo Generator" was "UI không liên

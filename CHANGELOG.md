@@ -1308,3 +1308,6 @@ Critic: round 1 FAIL with 4 blockers, round 2 PASS.
 
 ## 2026-12-10 — figma.md: store screenshots
 Real UI over half the set; tablet sets rebuilt at tablet points from app nodes; zoom UI 1.15–1.25 with chrome cropped via a viewport frame; export frame sized to content; each screen proves its headline.
+
+## 2026-12-10 — figma.md: store screenshot zoom
+Zoom raised to 1.5–1.7× (600–700 pt viewport); hide hard-edged blurs/gradients exposed by zoom; reuse the phone set photos; hand over editable frames, not only PNGs.
