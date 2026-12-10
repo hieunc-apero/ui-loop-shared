@@ -10,6 +10,12 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## 2026-12-10 — figma: porting phone store screenshots to tablet
+
+**Changed:** `references/surfaces/figma.md` +5 lines: re-place each overlay against the tablet crop; `rescale()` works on text with an unloadable font.
+**Why:** a phone→tablet screenshot port kept overlays at the phone anchors; the critic blocked 3 faces covered (rounds 3 → 2 → 0).
+**Rules updated:** figma.md (above); taste none (no user reaction yet).
+
 ## 2026-12-04 — web-gotchas: cqw on the container's own padding/gap
 
 **Changed:** `references/surfaces/web-gotchas.md` +2 lines to the existing cqw-on-container gotcha: padding and gap too, not only height.

@@ -69,6 +69,12 @@
   Nudging `itemSpacing` (+1 then back) on the list and its auto-layout parents forced the relayout
   (USELOG 2026-11-16).
 
+- Porting phone store screenshots to tablet: the wider screen crops the photo bigger and lower, so
+  overlays kept at their phone corner anchors (×scale) landed on faces in 3 of 5 frames. Place each
+  overlay (pop photo, arrow, prompt card) against its own new crop — move the photo, shrink the
+  overlay — and check face clear + gap to the buttons. `rescale()` works on text whose font the
+  MCP can't load (no font load needed); typing into it doesn't (USELOG 2026-12-10).
+
 ## Restyling one component across many frames
 
 When the job is "make X look like the approved Y everywhere" (e.g. old CTAs → the new
