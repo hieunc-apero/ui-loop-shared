@@ -160,3 +160,4 @@ The reverse (existing page → Figma, e.g. to iterate on design before coding) u
 - `figma.subtract/union` returns a BOOLEAN_OPERATION that drops the source fills (renders grey) — re-apply/bind fills on the result right after (AIP918 ticket notches, 2026-12-12).
 
 - Plugin API: `layoutAlign MAX/STRETCH` does nothing on a child of a horizontal auto-layout (it keeps hugging). Right-align = wrap in a FILL row with `primaryAxisAlignItems MAX`; stretch = `layoutSizingHorizontal=FILL`. Shared Figma seat rate-limits parallel agents: build from a data-driven function library, 1–2 rows per call (~10 calls for 38 screens), critic ≤ 8 calls per round (AIP918, 2026-12-12).
+- Stroked auto-layout children (chips): `strokesIncludedInLayout=false`, or stroked and unstroked siblings differ in height by 2×stroke (AIP918 16, 2026-12-13).
