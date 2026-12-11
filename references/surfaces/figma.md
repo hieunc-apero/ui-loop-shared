@@ -69,6 +69,10 @@
   Nudging `itemSpacing` (+1 then back) on the list and its auto-layout parents forced the relayout
   (USELOG 2026-11-16).
 
+- `generate_image` (Figma AI) drops its new frame on the file's **first page**, not the page you
+  work on. Download the full-res URL, key the plain background locally (flood-fill from the
+  corners, soft edge), `upload_assets` the cut-out to the working page, then delete the raw frame.
+  Ask for "isolated on plain pure white, generous padding, no glow" so the key is clean (USELOG 2026-12-11).
 - Porting phone store screenshots to tablet: the wider screen crops the photo bigger and lower, so
   overlays kept at their phone corner anchors (×scale) landed on faces in 3 of 5 frames. Place each
   overlay (pop photo, arrow, prompt card) against its own new crop — move the photo, shrink the

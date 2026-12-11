@@ -10,6 +10,12 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## 2026-12-11 — figma: Figma AI images land on the first page
+
+**Changed:** `references/surfaces/figma.md` +4 lines: `generate_image` frames appear on the file's first page; download, key the white background locally, upload the cut-out to the working page, delete the raw frame.
+**Why:** a reskin run generated 3D props; the raw frames were found on another page and had to be cleaned up (rounds 5 → 0 blockers).
+**Rules updated:** figma.md (above); a new project rule file in the user's data folder.
+
 ## 2026-12-10 — figma: porting phone store screenshots to tablet
 
 **Changed:** `references/surfaces/figma.md` +5 lines: re-place each overlay against the tablet crop; `rescale()` works on text with an unloadable font.
