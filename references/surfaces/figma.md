@@ -156,3 +156,5 @@ The reverse (existing page → Figma, e.g. to iterate on design before coding) u
   10px): set `primaryAxisSizingMode = 'AUTO'` again after every resize.
 - Brief the critic with the product's reference screens. Its blockers here were reference drift
   (rows and cards the original Settings had) and 36px buttons under the 44pt tap target.
+
+- `figma.subtract/union` returns a BOOLEAN_OPERATION that drops the source fills (renders grey) — re-apply/bind fills on the result right after (AIP918 ticket notches, 2026-12-12).
