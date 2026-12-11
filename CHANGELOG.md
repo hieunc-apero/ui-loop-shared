@@ -10,6 +10,12 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## 2026-12-11 — figma: bound paints keep their placeholder colour
+
+**Changed:** `references/surfaces/figma.md` +1 line: give `setBoundVariableForPaint` the variable's real colour as the base paint; zoom-check bound strokes.
+**Why:** a variants run: two arrow rings bound to a light hairline rendered black, costing a verify round.
+**Rules updated:** figma.md (above); project rules in the user's data folder.
+
 ## 2026-12-11 — figma: Figma AI images land on the first page
 
 **Changed:** `references/surfaces/figma.md` +4 lines: `generate_image` frames appear on the file's first page; download, key the white background locally, upload the cut-out to the working page, delete the raw frame.

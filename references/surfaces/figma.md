@@ -69,6 +69,7 @@
   Nudging `itemSpacing` (+1 then back) on the list and its auto-layout parents forced the relayout
   (USELOG 2026-11-16).
 
+- `setBoundVariableForPaint` on a placeholder paint (`{r:0,g:0,b:0}`) can keep rendering the placeholder: two of four arrow rings bound to a light hairline variable drew black (node data said bound; pixels said #000). Pass the variable's real colour as the base paint, and screenshot each bound stroke at 4–6× (USELOG 2026-12-11).
 - `generate_image` (Figma AI) drops its new frame on the file's **first page**, not the page you
   work on. Download the full-res URL, key the plain background locally (flood-fill from the
   corners, soft edge), `upload_assets` the cut-out to the working page, then delete the raw frame.
