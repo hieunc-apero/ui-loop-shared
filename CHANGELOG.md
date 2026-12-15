@@ -10,6 +10,12 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## 2026-12-15 — figma/flow: connector router traps, decision chip for multi-outcome screens
+
+**Changed:** `references/surfaces/figma-gotchas.md` +1 item (cross-section connector clones, elbow stub inside frames, `position` endpoints with no stub); `references/surfaces/flow.md` +1 line (decision chip + arrows land on title labels, ≥ 200 px gutter for labelled arrows).
+**Why:** a large flow run spent 3 of 4 critic rounds on arrows only: notes under branching screens crossed, labels wider than a 127 px gap, a return arrow riding a frame edge, then running inside the frame.
+**Rules updated:** figma-gotchas.md, flow.md (above).
+
 ## 2026-12-11 — figma: bound paints keep their placeholder colour
 
 **Changed:** `references/surfaces/figma.md` +1 line: give `setBoundVariableForPaint` the variable's real colour as the base paint; zoom-check bound strokes.
