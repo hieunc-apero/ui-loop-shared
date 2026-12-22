@@ -36,4 +36,10 @@ done
 for t in git node npm; do command -v $t >/dev/null && ok "$t" || no "$t (install it)"; done
 chrome=""; for c in "$CHROME" "C:/Program Files/Google/Chrome/Application/chrome.exe" "/Applications/Google Chrome.app" /usr/bin/google-chrome; do [ -n "$c" ] && [ -e "$c" ] && chrome=$c && break; done
 [ -n "$chrome" ] && ok "Chrome $chrome" || no "Chrome (ui-check drives it)"
+# Version deadline (docs/versions.md "## Đang làm: vN.0 — hạn DD/MM/YYYY")
+dl=$(grep -m1 '^## Đang làm:' "$REPO/docs/versions.md" 2>/dev/null | grep -oE '[0-9]{2}/[0-9]{2}/[0-9]{4}')
+if [ -n "$dl" ]; then
+  d=$(echo "$dl" | awk -F/ '{print $3$2$1}'); now=$(date +%Y%m%d)
+  if [ "$now" -gt "$d" ]; then no "version past its deadline $dl — close it in docs/versions.md (measure goals, tag) or move the date with a reason"; else ok "version deadline $dl"; fi
+fi
 exit $miss

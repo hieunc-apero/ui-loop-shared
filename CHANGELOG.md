@@ -10,6 +10,10 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## v4.0 closed, v5.0 set — 2026-12-22
+**Changed:** `docs/versions.md`: v4.0 closed with its result table (0 of 4 goals met: alignment share 5.4% vs < 5%, coverage 83% vs ≥ 85%, `--update-skills` not built, three core files over their caps — `taste.md` ~9× its cap). v5.0 due 31/01/2027 with four goals: size-check clean, funnel asset step automated (Figma AI props), `--update-skills` (carried), event-triggered runs logged with `Trigger:`. `VERSION` 5.0; tags `v4.0` on both repos. `setup/check.sh` now flags a version past its deadline.
+**Why:** v4.0's deadline (14/11) passed five weeks unnoticed while 87 engine commits landed with no version to belong to; the user asked why ui-loop "no longer splits into versions".
+
 ## 2026-12-15 — figma/flow: connector router traps, decision chip for multi-outcome screens
 
 **Changed:** `references/surfaces/figma-gotchas.md` +1 item (cross-section connector clones, elbow stub inside frames, `position` endpoints with no stub); `references/surfaces/flow.md` +1 line (decision chip + arrows land on title labels, ≥ 200 px gutter for labelled arrows).
