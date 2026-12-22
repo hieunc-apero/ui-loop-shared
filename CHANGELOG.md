@@ -10,6 +10,10 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## Run time required, daily summary across repos — 2026-12-22
+**Changed:** `references/loop/retro.md`: every USELOG entry's `Cost:` line now starts with the run's wall time in minutes (request to hand-off); the USELOG template says so. `tools/daily-summary.sh` (new): what changed on a day across the engine, the data folder and every repo listed in `~/.ui-loop/repos.txt` — commits with time, files touched, ui-loop runs of the day; `--save` appends it to `~/.ui-loop/daily/<YYYY-MM>.md`.
+**Why:** an operations review asked whether each workflow's run time is recorded and how to tell what changed in a day; only 18% of usage entries had a time, and the day's changes were spread over four git logs.
+
 ## Secrets stay off git and out of chat — 2026-12-22
 **Changed:** `tools/secret-scan.sh` (new): blocks a commit whose added lines hold a Figma, GitHub, Anthropic, OpenAI, AWS, Slack, Discord or Google key, a webhook URL or a private key, and prints `<KEY>` in place of the match; `--all` scans every tracked file. `setup/install.sh` writes it as the pre-commit hook of both the engine repo and the data repo. `docs/security.md` (new): three data classes (public / private / secret) and where each may go, keys in user environment variables only, who may change what, and the revoke-and-rotate steps when a key leaks or someone leaves.
 **Why:** L3 criterion A8 (security and data control) scored 3: a working Figma token was only kept in chat transcripts and reused from there, with no filter before data left the machine and no revoke procedure.

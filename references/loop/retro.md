@@ -91,7 +91,9 @@ now proved it matters.
   - `CHANGELOG.md` in the skill folder: no names, quotes or paths ("the user", "project A");
   - `~/.ui-loop/CHANGELOG.md`: the same entry with the real context — project, run, the user's
     words — so the user's own history stays complete. The entry includes a **Rules updated:** line — every change and its file, or
-  `none` with the reason. Never left out. Add `Lane:` and `Cost:` (tokens if known).
+  `none` with the reason. Never left out. Add `Lane:` and `Cost:`. **`Cost:` starts with the wall time** of the run in minutes
+  (`Cost: 14 phút · …`) — from the user's request to the hand-off, read off the clock or the session's timestamps; never
+  left out (only 18% of entries to 22/12 had it, so run time per workflow could not be reported). Tokens and critic tool calls after it, if known.
 - Data folder `~/.ui-loop`: commit; if it has a remote, `git pull --rebase` and push.
 - Skill folder (only if the engine changed): GitHub login (`gh api user --jq .login`) listed in
   `setup/maintainers.txt` → commit, `git pull --rebase`, push to the default branch. Anyone else
