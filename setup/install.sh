@@ -199,6 +199,12 @@ exit 0
 ' "$REPO" "$h" > "$REPO/.git/hooks/$h"
     chmod +x "$REPO/.git/hooks/$h"
   done
+  # pre-commit: block keys and tokens in the engine repo and the data repo (tools/secret-scan.sh)
+  for r in "$REPO" "$DATA"; do
+    [ -d "$r/.git/hooks" ] || continue
+    printf '#!/bin/sh\n# installed by setup/install.sh\nsh "%s/tools/secret-scan.sh"\n' "$REPO" > "$r/.git/hooks/pre-commit"
+    chmod +x "$r/.git/hooks/pre-commit"
+  done
   [ -f "$list" ] && echo "hooks   agents re-copied after every git pull, for: $(tr '
 ' ' ' < "$list")"
 fi

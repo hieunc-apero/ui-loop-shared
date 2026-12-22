@@ -10,6 +10,10 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## Secrets stay off git and out of chat — 2026-12-22
+**Changed:** `tools/secret-scan.sh` (new): blocks a commit whose added lines hold a Figma, GitHub, Anthropic, OpenAI, AWS, Slack, Discord or Google key, a webhook URL or a private key, and prints `<KEY>` in place of the match; `--all` scans every tracked file. `setup/install.sh` writes it as the pre-commit hook of both the engine repo and the data repo. `docs/security.md` (new): three data classes (public / private / secret) and where each may go, keys in user environment variables only, who may change what, and the revoke-and-rotate steps when a key leaks or someone leaves.
+**Why:** L3 criterion A8 (security and data control) scored 3: a working Figma token was only kept in chat transcripts and reused from there, with no filter before data left the machine and no revoke procedure.
+
 ## v4.0 closed, v5.0 set — 2026-12-22
 **Changed:** `docs/versions.md`: v4.0 closed with its result table (0 of 4 goals met: alignment share 5.4% vs < 5%, coverage 83% vs ≥ 85%, `--update-skills` not built, three core files over their caps — `taste.md` ~9× its cap). v5.0 due 31/01/2027 with four goals: size-check clean, funnel asset step automated (Figma AI props), `--update-skills` (carried), event-triggered runs logged with `Trigger:`. `VERSION` 5.0; tags `v4.0` on both repos. `setup/check.sh` now flags a version past its deadline.
 **Why:** v4.0's deadline (14/11) passed five weeks unnoticed while 87 engine commits landed with no version to belong to; the user asked why ui-loop "no longer splits into versions".
