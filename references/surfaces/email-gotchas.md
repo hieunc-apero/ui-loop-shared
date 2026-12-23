@@ -1,13 +1,18 @@
 # Email gotchas — by topic
 
 Detail behind `email.md`. Open only the section whose topic the work touches. Moved verbatim
-from `web-gotchas.md` on 2026-11-20 (the first section); later sections added since.
+from `web-gotchas.md` on 2026-11-20 (the first section); later sections added since. On
+2026-12-23 `email.md` was brought under its 8 KB cap: its Style section and most of Structure
+were demoted here, and the stories behind its core rules moved to "Why the core rules exist".
 
 | Section | Open when |
 |---|---|
 | Merge values, captures, Gmail flip — the original notes | any email build or capture |
 | Content from a spec sheet | copy swaps, sheet-driven mails |
 | Simulator and capture traps | building fixtures, trusting a render |
+| Style — what the user has accepted | a new mail or layout: CTA, hero, accent, tables, footer |
+| Structure — the full skeleton | a new generator, or a client renders the frame wrong |
+| Why the core rules exist | a core rule seems wrong; the full logo recipe |
 
 ## Merge values, captures, Gmail flip — the original notes
 A template full of `{{credits}}` / `{{email}}` renders at the placeholder's length, not the real
@@ -106,7 +111,8 @@ inline-block cards of a fixed width (~200 px) so the next card peeks as the cue.
 `table-layout:fixed; width:100%` table, or the nowrap row widens the whole mail past the screen. Keep it inside the
 text column (`.px`-style classes force the page padding on phones, so a bleed doesn't hold) and give Outlook
 desktop a grid in `<!--[if mso]>`. Blocks return no trailing spacer when the builder adds the gaps — a block
-that ends in its own 40 px plus the builder's 40 px reads as 80 (2026-11-06). A checkout drawn inside an email
+that ends in its own 40 px plus the builder's 40 px reads as 80 (2026-11-06; merged from `email.md` Build
+"Shared blocks return no trailing spacer — the builder owns the gaps", 2026-12-23). A checkout drawn inside an email
 (mock phone, screenshot) keeps its own button muted grey: a second coloured button competes with the mail's one CTA. Before a critic round, regenerate EVERY fixture variant (all
 mails × light/dark/gmail) from the current build: re-shooting only the variants you looked at leaves stale dark
 pages the critic will rightly fail (2026-11-06). Comparison-table column headers stay on one line (`white-space:nowrap`,
@@ -140,3 +146,70 @@ leave one word alone on a middle line at 320: re-measure every width after each 
   won because its label is an image.
 - **Real sends catch what all simulations miss** — a pinned gradient card with live dark text was
   found only on a real Gmail iOS send.
+
+## Style — what the user has accepted
+Demoted verbatim from `email.md` on 2026-12-23 (size cap; not `🔒`, not cited in the last 30
+USELOG entries). The critic reads this section with `email.md`. Generalised from accepted mails.
+- **One CTA**, full width at the foot. A long mail (> ~1,300 px) may repeat the *same* CTA right
+  under its first block — never inside a card, never a second, different action.
+- **Hero open on the page** (headline, picture, body); cards only for supporting blocks (a table,
+  an offer summary). Hero → next block ≈ 28 px, not a double gap.
+- **One accent colour.** Headlines get punch from size and plain words; one accented phrase at most.
+- **Three type tiers per card** — labels (~12), body (~15), the key number. A point that must
+  stand out (renewal terms) gets weight and full-strength colour, not its own tile.
+- Heading size follows the block's **position**: a shared block that opens some mails as h1 drops
+  to section-head size when it sits after the hero.
+- Rows the app shows as swipe cards stay a swipe row (fixed-width inline-blocks, next card peeks).
+- In a comparison table only the winning column is coloured; headers stay on one line.
+- A checkout or app screen drawn inside a mail keeps its own buttons muted — the mail's CTA is
+  the only coloured button.
+- Footer verbatim from the owner's footer source; every link and address in your own `<a>`.
+
+## Structure — the full skeleton
+Demoted verbatim from `email.md` on 2026-12-23 (size cap). The project's newest shipped mail's
+generator already carries these; `email.md` keeps the "every style inline" rule.
+- XHTML transitional doctype; `x-apple-disable-message-reformatting`; `color-scheme` and
+  `supported-color-schemes` = `light dark`; body class `body` (the Gmail wrapper hooks on it).
+- One centred table, `width="100%" max-width:420–600px`, with an `<!--[if mso]>` fixed-width
+  ghost table for Outlook desktop. Layout in tables; `role="presentation"` on every layout table.
+- Why colour sits on the leaf, never inherited from a parent: an inheriting `<span>` has no
+  `!important` rule of its own and anything recolours it.
+- Preheader only when the content owner wrote one (hidden div, padded with `&#8199;`).
+- No SVG (Gmail and Outlook strip it), no webfont you can't license or load — Inter/system stack
+  with explicit fallbacks. Vector is the source; PNG @2–3x is the wire format.
+- Phone rules under `@media only screen and (max-width:359px)` for the 320 case; design at 420.
+
+## Why the core rules exist
+Stories, examples and recipe detail moved out of `email.md` on 2026-12-23; the rule lines stay
+there. Dates are given where the original note carries one (see the sections above).
+- **Render, don't reason.** Most rounds lost on email were lost to reasoning about a client instead
+  of rendering it. Every rule in `email.md` comes from a run that shipped a defect first.
+- **Self-check: render and look.** A theme rewrite handed over on measurements alone came back with
+  three defects visible in the first screenshot.
+- **Start from the newest shipped mail — check versions.** The newest file on disk is not always
+  the newest version, and an older copy re-imports bugs already fixed.
+- **Generator shape:** head CSS, logo, card shell, CTA, footer as functions; each mail = a list of
+  blocks. Dark class names follow the dark value: `tx0F0F0F`, `bg1C1C1F`.
+- **Copy from the sheet:** the design-note cells hold table rows, tags, badge wording, "don't use
+  X" (story: 2026-11-16 note above).
+- **No build skill fits:** `building-landing-pages`, `impeccable` and `design-taste-frontend` all
+  assume a browser.
+- **Dark-only mails:** trying to stop Gmail from flipping a dark-only mail loses rounds; Gmail
+  inverts a light theme into a usable dark one by itself.
+- **Accent after the flip:** a mid violet `#5B3FA8` flipped to `#7357C0` and failed 3.5:1;
+  `#43288F` flips to ~`#8B70D7`, 6.3:1 (2026-11-06).
+- **Neutral live text:** Gmail turned a bright green text dark green (real send, 2026-10-19).
+- **Auto-links:** Gmail-blue addresses and numbers invert to brown (2026-10-19).
+- **Background-image rule:** Gmail pins the image but repaints the text over it — dark copy on a
+  pinned dark card (found only on a real Gmail iOS send; see "Simulator and capture traps").
+- **Image-only CTA:** a flat colour + live label measured 1.47:1 after Gmail's flip; a
+  whole-button image shrinks on narrow screens.
+- **Logo recipe (`.logo-gm`):** the ink half is fitted per pixel against the page colour (#FFF
+  light, #202124 Gmail iOS dark); the coloured half is identical in both modes. A client without
+  blend modes shows the ink half as-is — accept it. The `.logo-gm` variant serves a wordmark that
+  must read on white and on Gmail's flipped page. A blend span with padding shows its black box
+  as a white bar (2026-10-19).
+- **Baked text:** a 760 px picture shows at 0.38x at 320 (2026-11-06).
+- **Fixtures:** an un-neutralised "light" fixture renders dark on a dark-mode machine, quietly.
+  Headless Chrome won't lay a page out under 500 px (see "Simulator and capture traps").
+- **The simulator** has been wrong before, and each time a render or a real send corrected it.

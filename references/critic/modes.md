@@ -41,7 +41,8 @@ Not checked. Flag web-only patterns carried into an app (hover reveals, desktop 
 page-width layouts).
 
 **`email`** — an HTML email, given as fixture pages (light / dark / gmail-sim) at 420 and 320 plus
-their PNGs. Read `~/.claude/skills/ui-loop/references/surfaces/email.md` first. Judge every mail ×
+their PNGs. Read `~/.claude/skills/ui-loop/references/surfaces/email.md` first, and the "Style"
+section of `email-gotchas.md` next to it. Judge every mail ×
 mode × width; a defect in one mode is a blocker even when the others pass. On top of the
 universal checklist: no horizontal overflow (`scrollWidth` ≤ width); contrast of every text on its
 own ground **in each mode** (the gmail page is what Gmail iOS/Android users see — a label, numeral

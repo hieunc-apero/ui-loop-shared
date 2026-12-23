@@ -10,6 +10,11 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## Prompt audit: one-user details out, three files back under their caps — 2026-12-23
+**Changed:** `agents/ui-critic.md`: the report's word ceilings (~600/~400/~250) replaced by "only what the builder needs to act on"; a project's card names removed from the "distinct" eval example. `references/loop/critic-round.md`: one user's quote and four project names removed (USELOG dates kept); the Slides-deck tricks moved to `web-gotchas.md` → "Slide decks and pages behind a sign-in", one pointer line left. `references/loop/retro.md`: the history note on `Cost:` replaced by what it is for. `SKILL.md` description: the list of Vietnamese trigger phrases replaced by the intents they stand for, in any language. `references/surfaces/figma.md` 13.0 → 6.5 KB and `email.md` 10.7 → 7.9 KB: duplicates merged, stories moved, unprotected rules demoted to `figma-gotchas.md` / `email-gotchas.md`, each reachable from a new "Gotchas" index table; email's Style rules now live in `email-gotchas.md` → "Style", which the critic's `email` mode reads (`references/critic/modes.md`).
+**Why:** a prompt audit found the shared engine breaking its own rules — one user's words and project names in files every run reads (retro.md, "no names, quotes or paths of one user"), and two surface files over the 8 KB cap — plus a numeric word ceiling of the kind current models follow too literally, cutting evidence.
+**Rules updated:** the files above; no rule deleted.
+
 ## Run time required, daily summary across repos — 2026-12-22
 **Changed:** `references/loop/retro.md`: every USELOG entry's `Cost:` line now starts with the run's wall time in minutes (request to hand-off); the USELOG template says so. `tools/daily-summary.sh` (new): what changed on a day across the engine, the data folder and every repo listed in `~/.ui-loop/repos.txt` — commits with time, files touched, ui-loop runs of the day; `--save` appends it to `~/.ui-loop/daily/<YYYY-MM>.md`.
 **Why:** an operations review asked whether each workflow's run time is recorded and how to tell what changed in a day; only 18% of usage entries had a time, and the day's changes were spread over four git logs.

@@ -20,44 +20,24 @@ state. **A local file or folder is served automatically, before every dispatch:*
 `run_in_background`, curl the printed URL, put that URL in Target. Variants: one port each.
 
 **A page behind a sign-in the browser pane lacks** (a claude.ai Artifact such as a Slides deck —
-the pane shows "Sign in"): never sign in for it. Concatenate the source fragments (each slide's
-`<section>`, at its fixed 1920×1080 size, with the deck's font links) into one local page, serve
-it as above, and judge that; name the real viewer under "Not checked" (USELOG 2026-10-28).
-Custom tags the browser can't draw get a stand-in, or the critic judges blank boxes: `<x-shape>`
-arrows/diamonds as CSS `clip-path` polygons on the same box, live `<x-embed>`s as dashed
-placeholder boxes of the same size (a round reported arrows as "dark bars" until then).
-Serve **one slide per page** (or one page per slide id) for decks over ~6 slides: on one tall
-page of 18 slides the pane drew two slides, then only grey frames, and a verify round saw
-nothing (USELOG 2026-10-29). Give siblings meant to match (Q&A cards, note cards, chips in a
-row) an explicit equal height/width and `flex:none` — content-sized siblings were round 1's
-main blocker.
-When the browser pane draws only grey (window behind, long page), capture with headless Edge/Chrome
-(`msedge --headless=new --window-size=1920,1080 --screenshot=<file> <url>`, one page per slide) and
-hand the critic the PNG paths — it judged the 29/10 deck reliably that way. The `playwright-core`
-inside `tools/ui-check/node_modules` plus the local Chrome does the same per element
-(`locator('#slide').screenshot`) and can measure in the same pass: heading top per slide, gap
-under it, anything past y 920.
-**Decks — moving a heading moves its gap.** Adding a kicker to some slides to line the headings
-up pushed the heading 59 px down onto content laid out with `space-between`, and the next round
-blocked on crowding (USELOG 2026-11-02). Give every content section the same minimum `gap`
-(~80 px) with the kicker on all or none, then re-measure bottoms: the gap pushed six slides past
-y 920.
+the pane shows "Sign in"): never sign in for it; serve a local copy instead —
+`references/surfaces/web-gotchas.md` → "Slide decks and pages behind a sign-in".
 
 ## Every round
 
 - **A fresh capture folder.** Re-capture every state after the fixes, into a new folder; never
   carry a file over from before a fix — copy changes included (a label rename made one capture
   stale twice in one day). A stale screenshot cost a whole round as a false blocker (USELOG
-  2026-10-15, Motion Control variant).
+  2026-10-15).
 - **Figma: re-read the frame right before writing the brief.** The user may be editing the same
   frame live while the loop runs. One verify round came back "not fixed" because a hand edit had reset a
   button the loop had already fixed. That same edit also changed the copy and type sizes. Read back the
   sizes the brief quotes, and take the user's changes as the new baseline, never revert them (USELOG
-  2026-11-05, referral REF-01).
+  2026-11-05).
 - **A resumed critic remembers old decisions.** When the user changed a layout since the critic's
   last round, name the current decision and the one it replaces in the brief ("2×2 on every width
   — replaces the swipe row"); "same layout as the approved build" alone made a resumed critic
-  block the superseded layout (USELOG 2026-11-18, dance-reunion dark success).
+  block the superseded layout (USELOG 2026-11-18).
 - **Check each rule and taste path still exists.** Another session can merge or move a file
   mid-run; the critic then quietly runs without that profile (USELOG 2026-10-15, runs tray).
 - **Pick the round type** — it decides most of the cost:
@@ -106,8 +86,8 @@ diff, not the code. Its value is that it hasn't been convinced yet.
 
 - **Blockers**: fix every one, self-check, next round as `verify`.
 - **Taste notes**: apply the high-confidence ones that fit the project rules, and the medium
-  ones that are cheap and inside the brief — this user answered a hand-off's "still open" list
-  with "làm ik" (do it). Keep one line on why for any you reject; it goes into the hand-off.
+  ones that are cheap and inside the brief — users would rather have them done than listed as
+  "still open". Keep one line on why for any you reject; it goes into the hand-off.
 - **A user decision mid-run that overturns a project rule:** rewrite the rule in
   `.claude/design-rules.md` before the next round, or the critic blocks on the old rule again
   (USELOG 2026-10-15: old rule 59 still described the abandoned pill version).

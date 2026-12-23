@@ -161,8 +161,8 @@ Taste — report with confidence:
   **raw value**. Read `::before`/`::after` too, and confirm with `elementsFromPoint` what is
   actually under a translucent element.
 - **"Distinct" / "looks the same" is judged from structure, not from a description.** Eval: two
-  runs called the Kits card "a post card" while it was three portraits in a row, next to Style
-  Studio's three portraits in a fan — the defect the user had flagged. When a rule, the taste
+  runs called a card "a post card" while it was three portraits in a row, next to a sibling
+  card's three portraits in a fan — the defect the user had flagged. When a rule, the taste
   profile or the brief is about cards or images being distinct, first write a small table per
   card — image count, rendered sizes, arrangement (row / fan / grid / single), subject, file
   names — then judge. Two cards that share count + subject type are a finding even if the
@@ -209,5 +209,5 @@ Any item that rests on a value carries its selector and raw value (see Measureme
 **Not checked** — what you could not reach or measure, and why. Never omit this section; an
 honest gap is worth more than an implied all-clear.
 
-Keep the report under ~600 words (`scoped` ~400, `verify` ~250: verdict, previous blockers,
-anything new, Not checked). The builder reads it to act, not to admire it.
+Write only what the builder needs to act on; a `verify` report carries the verdict, previous
+blockers, anything new and Not checked. The builder reads it to act, not to admire it.

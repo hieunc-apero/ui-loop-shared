@@ -556,3 +556,30 @@ put it after, and capture one row of each kind in each read state and theme befo
 - Don't put the fold the page already rebuilds below (feature cards, bento) on the screen — pick another page of the
   product, or the same cards show twice in one scroll (USELOG 2026-11-17).
 - Capture at the screen's aspect (16:10 → 1440×900) at DPR 2, and re-capture when the product changes.
+
+## Slide decks and pages behind a sign-in
+
+Moved from `references/loop/critic-round.md` (2026-12-23): these are deck-only tricks, read only
+when the target is a deck or a page the browser pane can't sign in to.
+
+- **Serve a local copy, never sign in.** Concatenate the source fragments (each slide's
+  `<section>`, at its fixed 1920×1080 size, with the deck's font links) into one local page, serve
+  it as in `critic-round.md`, and judge that; name the real viewer under "Not checked" (USELOG
+  2026-10-28).
+- **Custom tags the browser can't draw get a stand-in**, or the critic judges blank boxes:
+  `<x-shape>` arrows/diamonds as CSS `clip-path` polygons on the same box, live `<x-embed>`s as
+  dashed placeholder boxes of the same size (a round reported arrows as "dark bars" until then).
+- **One slide per page** (or one page per slide id) for decks over ~6 slides: on one tall page of
+  18 slides the pane drew two slides, then only grey frames, and a verify round saw nothing
+  (USELOG 2026-10-29).
+- **Siblings meant to match** (Q&A cards, note cards, chips in a row) get an explicit equal
+  height/width and `flex:none` — content-sized siblings were a round 1 main blocker.
+- **When the pane draws only grey** (window behind, long page), capture with headless Edge/Chrome
+  (`msedge --headless=new --window-size=1920,1080 --screenshot=<file> <url>`, one page per slide)
+  and hand the critic the PNG paths. The `playwright-core` inside `tools/ui-check/node_modules`
+  plus the local Chrome does the same per element (`locator('#slide').screenshot`) and can measure
+  in the same pass: heading top per slide, gap under it, anything past y 920.
+- **Moving a heading moves its gap.** Adding a kicker to some slides to line the headings up
+  pushed the heading 59 px down onto content laid out with `space-between`, and the next round
+  blocked on crowding (USELOG 2026-11-02). Give every content section the same minimum `gap`
+  (~80 px) with the kicker on all or none, then re-measure bottoms.

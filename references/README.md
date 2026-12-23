@@ -10,8 +10,8 @@ references/
 │   ├── funnel.md      đi một luồng nhiều bước trên bản đang chạy (onboarding, paywall, checkout)
 │   ├── flow.md        kiểm cả một luồng: Figma (màn + mũi tên), bản chạy thật, đối chiếu spec
 │   ├── flow-graph.js  script CHỈ ĐỌC: rút sơ đồ luồng từ Figma + tính sẵn các phép kiểm
-│   ├── email.md       HTML email: khung, style, dark mode / Gmail tự đảo màu, logo, CTA ảnh, tự kiểm
-│   ├── email-gotchas.md mẹo email theo chủ đề (chuyển từ web-gotchas 20/11)
+│   ├── email.md       HTML email: dựng, dark mode / Gmail tự đảo màu, logo, CTA ảnh, tự kiểm
+│   ├── email-gotchas.md mẹo email theo chủ đề, style, khung đầy đủ (chuyển từ web-gotchas 20/11)
 │   └── app.md         app iOS/Android; checklist nền tảng (44pt, vùng an toàn…)
 ├── loop/              ← chi tiết các bước của vòng lặp, mở khi tới bước đó
 │   ├── critic-round.md  gửi critic thế nào; 3 kiểu vòng full / scoped / verify
