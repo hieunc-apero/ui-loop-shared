@@ -98,4 +98,5 @@ The reverse (existing page → Figma, e.g. to iterate on design before coding) u
 | Reskinning a flow into another product's design language | redrawing a flow in another product's skin |
 | Call budget and seats | big builds, parallel agents, plan/seat limits |
 | Pulling images out of a Figma fold for code | exporting assets for code |
+| Motion timelines | keyframing layers, loops, loading and reveal animations |
 | Connectors / arrows out of a stack of buttons (bold lines before the moved sections) | wiring flow arrows |

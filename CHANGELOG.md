@@ -10,6 +10,11 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## Figma motion traps — 2026-12-24
+**Changed:** `references/surfaces/figma-gotchas.md`: new section "Motion timelines" (effects reassignment drops keyframes, path trim needs an open path, resting state ≠ t=0, loop + reveal split with a measured seam); indexed in `figma.md`.
+**Why:** an animated waiting screen lost its blur keyframes after a static tweak, and its first build was one fixed timeline although the wait has no known length (USELOG 2026-12-24).
+**Rules updated:** the two files above; no rule deleted. Not evaluated.
+
 ## Prompt audit: one-user details out, three files back under their caps — 2026-12-23
 **Changed:** `agents/ui-critic.md`: the report's word ceilings (~600/~400/~250) replaced by "only what the builder needs to act on"; a project's card names removed from the "distinct" eval example. `references/loop/critic-round.md`: one user's quote and four project names removed (USELOG dates kept); the Slides-deck tricks moved to `web-gotchas.md` → "Slide decks and pages behind a sign-in", one pointer line left. `references/loop/retro.md`: the history note on `Cost:` replaced by what it is for. `SKILL.md` description: the list of Vietnamese trigger phrases replaced by the intents they stand for, in any language. `references/surfaces/figma.md` 13.0 → 6.5 KB and `email.md` 10.7 → 7.9 KB: duplicates merged, stories moved, unprotected rules demoted to `figma-gotchas.md` / `email-gotchas.md`, each reachable from a new "Gotchas" index table; email's Style rules now live in `email-gotchas.md` → "Style", which the critic's `email` mode reads (`references/critic/modes.md`).
 **Why:** a prompt audit found the shared engine breaking its own rules — one user's words and project names in files every run reads (retro.md, "no names, quotes or paths of one user"), and two surface files over the 8 KB cap — plus a numeric word ceiling of the kind current models follow too literally, cutting evidence.

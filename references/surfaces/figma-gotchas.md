@@ -263,3 +263,13 @@ Demoted from `figma.md`; its rollback and hug-sizing lines keep a core line ther
   reads may work again a minute later, writes keep failing. Check `whoami` for the plan that owns the file before
   promising to draw there; build in a new file under a plan where the user has a Full seat on a paid tier and tell the user
   to copy the page across (USELOG 2026-11-20, 97-screen redesign).
+
+## Motion timelines (keyframes through `use_figma`)
+
+- Reassigning a node's `effects` silently drops its effect keyframes: set the static value first, the track last, then
+  read back `Object.keys(node.manualKeyframeTracks)` (USELOG 2026-12-24).
+- `PATH_TRIM_*` is refused on closed shapes: end the path ~0.8 px before its start (USELOG 2026-12-24).
+- The canvas shows the resting state, not t=0. A trimmed rim renders full there: add a partial "still only" copy whose
+  `OPACITY` track is 0 throughout (USELOG 2026-12-24).
+- A wait of unknown length = a seamless loop + a one-shot reveal that starts on the loop's first frame. Prove the seam:
+  PSNR of last vs first frame above that of two neighbouring mid-loop frames (USELOG 2026-12-24).
