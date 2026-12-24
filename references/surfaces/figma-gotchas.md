@@ -277,3 +277,6 @@ Demoted from `figma.md`; its rollback and hug-sizing lines keep a core line ther
   surges at the corners: keyframe `ROTATION` from arc length, ~48 linear keys per lap (USELOG 2026-12-24).
 - `INNER_SHADOW` on a round frame scaled by keyframes slides off its edge and goes flat. Tint glass with a child ellipse
   and a radial gradient; keep `GLASS` refraction moderate (≈ .6, depth 20) so faces stay clean (USELOG 2026-12-24).
+- The native `GLASS` effect always shows its layer's outline. For a liquid surface with no shape, write a shader effect
+  (`figma-shaders`; import it as `<id>/<version>`). `export_video` does not draw shaders: compute the frames with the same
+  maths and place them as an image sequence with stepped `OPACITY` keys (USELOG 2026-12-24).
