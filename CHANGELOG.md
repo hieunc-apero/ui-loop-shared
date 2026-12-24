@@ -11,7 +11,7 @@ Every entry says **Changed**, **Why**, and — once evals exist — the **score*
 after, so the history shows whether a change helped rather than only that it happened.
 
 ## Figma motion traps — 2026-12-24
-**Changed:** `references/surfaces/figma-gotchas.md`: new section "Motion timelines" (effects reassignment drops keyframes, path trim needs an open path, resting state ≠ t=0, loop + reveal split with a measured seam); indexed in `figma.md`.
+**Changed:** `references/surfaces/figma-gotchas.md`: new section "Motion timelines" (effects reassignment drops keyframes, path trim needs an open path, resting state ≠ t=0, loop + reveal split with a measured seam, even speed round a rim, scale-safe glass tint); indexed in `figma.md`.
 **Why:** an animated waiting screen lost its blur keyframes after a static tweak, and its first build was one fixed timeline although the wait has no known length (USELOG 2026-12-24).
 **Rules updated:** the two files above; no rule deleted. Not evaluated.
 

@@ -273,3 +273,7 @@ Demoted from `figma.md`; its rollback and hug-sizing lines keep a core line ther
   `OPACITY` track is 0 throughout (USELOG 2026-12-24).
 - A wait of unknown length = a seamless loop + a one-shot reveal that starts on the loop's first frame. Prove the seam:
   PSNR of last vs first frame above that of two neighbouring mid-loop frames (USELOG 2026-12-24).
+- A light circling a tall rounded rect by rotating an angular gradient at constant degrees drifts on the long sides and
+  surges at the corners: keyframe `ROTATION` from arc length, ~48 linear keys per lap (USELOG 2026-12-24).
+- `INNER_SHADOW` on a round frame scaled by keyframes slides off its edge and goes flat. Tint glass with a child ellipse
+  and a radial gradient; keep `GLASS` refraction moderate (≈ .6, depth 20) so faces stay clean (USELOG 2026-12-24).
