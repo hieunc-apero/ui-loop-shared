@@ -16,8 +16,14 @@ function serve(target, port = 0) {
   const srv = http.createServer((q, s) => {
     let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
     const f = path.join(root, p); if (!f.startsWith(root)) { s.writeHead(403); return s.end(); }
-    fs.readFile(f, (err, b) => { if (err) { s.writeHead(404); return s.end('not found'); }
-      s.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' }); s.end(b); });
+    // Byte ranges matter: without them Chrome re-downloads looping videos, never goes idle and the tab can crash.
+    fs.stat(f, (err, st) => { if (err || !st.isFile()) { s.writeHead(404); return s.end('not found'); }
+      const h = { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+      const m = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range || ''), from = m ? +m[1] : 0, to = m && m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1;
+      if (m && (from > to || from >= st.size)) { s.writeHead(416, { 'Content-Range': `bytes */${st.size}` }); return s.end(); }
+      s.writeHead(m ? 206 : 200, { ...h, 'Content-Length': st.size ? to - from + 1 : 0, ...(m ? { 'Content-Range': `bytes ${from}-${to}/${st.size}` } : {}) });
+      if (!st.size || q.method === 'HEAD') return s.end();
+      const r = fs.createReadStream(f, { start: from, end: to }); r.on('error', () => s.destroy()); s.on('close', () => r.destroy()); r.pipe(s); });
   });
   return new Promise(res => srv.listen(port, '127.0.0.1', () => {
     const base = `http://127.0.0.1:${srv.address().port}/`;

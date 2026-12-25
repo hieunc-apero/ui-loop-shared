@@ -10,6 +10,11 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## ui-check server: byte ranges — 2026-12-25
+**Changed:** `tools/ui-check/serve.js` streams files and answers Range requests (206/416).
+**Why:** on a page with looping videos the checker never reached network idle and the tab crashed; with ranges the same page finishes in seconds (USELOG 2026-12-25).
+**Rules updated:** none. Not evaluated.
+
 ## Figma motion traps — 2026-12-24
 **Changed:** `references/surfaces/figma-gotchas.md`: new section "Motion timelines" (effects reassignment drops keyframes, path trim needs an open path, resting state ≠ t=0, loop + reveal split with a measured seam, even speed round a rim, scale-safe glass tint, shaders missing from video export); indexed in `figma.md`.
 **Why:** an animated waiting screen lost its blur keyframes after a static tweak, and its first build was one fixed timeline although the wait has no known length (USELOG 2026-12-24).
