@@ -10,6 +10,11 @@ refer to that repo.
 Every entry says **Changed**, **Why**, and — once evals exist — the **score** before and
 after, so the history shows whether a change helped rather than only that it happened.
 
+## Clickable prototypes: click every button in every state first — 2026-12-25
+**Changed:** `references/surfaces/web-gotchas.md` — new line: a script clicks each button in each state and looks for dead clicks and leaked raw values before round 1.
+**Why:** a generated wireframe passed ui-check with 0 block, then failed two critic rounds on dead buttons, two versions of one dialog and a printed `false`.
+**Score:** not covered by the evals.
+
 ## ui-check server: byte ranges — 2026-12-25
 **Changed:** `tools/ui-check/serve.js` streams files and answers Range requests (206/416).
 **Why:** on a page with looping videos the checker never reached network idle and the tab crashed; with ranges the same page finishes in seconds (USELOG 2026-12-25).

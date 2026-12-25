@@ -583,3 +583,8 @@ when the target is a deck or a page the browser pane can't sign in to.
   pushed the heading 59 px down onto content laid out with `space-between`, and the next round
   blocked on crowding (USELOG 2026-11-02). Give every content section the same minimum `gap`
   (~80 px) with the kicker on all or none, then re-measure bottoms.
+- **Clickable wireframe or prototype: click everything before the critic does.** Script it: for every
+  screen × state, reload that state, click each button, and flag a click that changes nothing and any
+  `false`/`undefined`/`null` in the text. Also reach each dialog both ways (state switcher and the
+  button that opens it) and compare. ui-check measures layout and saw none of these; two critic rounds
+  went on them (critic, USELOG 2026-12-25).
